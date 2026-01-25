@@ -1,0 +1,15 @@
+[submodule "assure"]
+	path = assure
+	url = git@github.com:plate-platform/assure-api.git
+[submodule "flows"]
+	path = flows
+	url = git@github.com:plate-platform/flows-api.git
+[submodule "origin"]
+	path = origin
+	url = git@github.com:plate-platform/origin-api.git
+[submodule "plate-auth"]
+	path = plate-auth
+	url = git@github.com:plate-platform/plate-auth-common.git
+[submodule "workloads"]
+	path = workloads
+	url = git@github.com:plate-platform/workloads-api.git
