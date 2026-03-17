@@ -1,0 +1,57 @@
+Using config file: /Users/mithunchandramohan/Desktop/plate-platform/plate-apis/workloads/config.yaml
+Supabase integration enabled, initializing Supabase client...
+Supabase client initialized successfully
+Initializing Plate service manager...
+Verifying Supabase connection...
+Supabase connection verified successfully
+Initializing Kubernetes service...
+Kubernetes service initialized successfully
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /openapi.json.json        --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /openapi.json-3.0.json    --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /openapi.json.yaml        --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /openapi.json-3.0.yaml    --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /docs                     --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /schemas/:schema          --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/permissions       --> github.com/plate-platform/workloads-api/internal/api.(*Server).setupRoutes.PermissionsHandler.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/permissions/can   --> github.com/plate-platform/workloads-api/internal/api.(*Server).setupRoutes.CanHandler.func2 (6 handlers)
+[GIN-debug] GET    /health                   --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/projects          --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] POST   /api/v1/projects          --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/projects/:id      --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] PUT    /api/v1/projects/:id      --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] DELETE /api/v1/projects/:id      --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/applications      --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/deployments       --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] POST   /api/v1/deployments       --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/deployments/:id   --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] DELETE /api/v1/deployments/:id   --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/deployments/:id/logs --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/environments      --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] POST   /api/v1/environments      --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/environments/:id  --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] PUT    /api/v1/environments/:id  --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/platforms/:platformId/projects --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/platforms/:platformId/deployments --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/platforms/:platformId/environments --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/platforms/:platformId/summary --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/namespaces/:namespace/projects --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] POST   /api/v1/deploy            --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/dashboard/stats   --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/dashboard/health  --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/apps/:name/status --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] POST   /api/v1/apps/:name/scale  --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] POST   /api/v1/apps/:name/start  --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] POST   /api/v1/apps/:name/stop   --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] POST   /api/v1/apps/:name/restart --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] GET    /api/v1/manage/:namespace/:name/status --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] POST   /api/v1/manage/:namespace/:name/scale --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] POST   /api/v1/manage/:namespace/:name/start --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] POST   /api/v1/manage/:namespace/:name/stop --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+[GIN-debug] POST   /api/v1/manage/:namespace/:name/restart --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
+Plate service started on port 8088
