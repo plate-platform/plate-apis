@@ -55,3 +55,5 @@ Kubernetes service initialized successfully
 [GIN-debug] POST   /api/v1/manage/:namespace/:name/stop --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
 [GIN-debug] POST   /api/v1/manage/:namespace/:name/restart --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (6 handlers)
 Plate service started on port 8088
+Failed to start server: listen tcp :8088: bind: address already in use
+exit status 1

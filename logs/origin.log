@@ -29,3 +29,5 @@ Supabase client initialized for platform status tracking
 [GIN-debug] GET    /api/v1/permissions       --> github.com/plate-platform/origin-api/internal/api.(*Server).setupRoutes.PermissionsHandler.func1 (6 handlers)
 [GIN-debug] GET    /api/v1/permissions/can   --> github.com/plate-platform/origin-api/internal/api.(*Server).setupRoutes.CanHandler.func2 (6 handlers)
 Infrastructure service started on port 8081
+Failed to start server: listen tcp :8081: bind: address already in use
+exit status 1

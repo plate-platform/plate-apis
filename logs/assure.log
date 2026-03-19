@@ -55,6 +55,9 @@
 [GIN-debug] POST   /api/v1/browser-session/start --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] POST   /api/v1/browser-session/stop --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] POST   /api/v1/browser-session/:id/stop --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
+[GIN-debug] POST   /api/v1/browser-session/:id/pick-element --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
+[GIN-debug] GET    /api/v1/browser-session/:id/pick-element --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
+[GIN-debug] DELETE /api/v1/browser-session/:id/pick-element --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] POST   /api/v1/test-runs/:id/stop --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] GET    /api/v1/rag-sources       --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] POST   /api/v1/rag-sources       --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
@@ -66,47 +69,114 @@
 [GIN-debug] PUT    /api/v1/click-strategies/:type --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 Assure Service started on port 8085
 API Documentation: http://localhost:8085/docs
-[GIN] 2026/03/19 - 09:51:28 | 204 |     173.834µs |             ::1 | OPTIONS  "/api/v1/test-projects"
-ListTestProjects called
-ListTestProjects returning 4 projects
-[GIN] 2026/03/19 - 09:51:29 | 200 |     390.186ms |             ::1 | GET      "/api/v1/test-projects"
-[GIN] 2026/03/19 - 09:51:30 | 204 |       3.708µs |             ::1 | OPTIONS  "/api/v1/test-projects/ac94d829-44e6-418d-85a3-a439004f6f47"
-[GIN] 2026/03/19 - 09:51:30 | 204 |      35.458µs |             ::1 | OPTIONS  "/api/v1/test-suites?project_id=ac94d829-44e6-418d-85a3-a439004f6f47"
-[GIN] 2026/03/19 - 09:51:30 | 204 |       4.542µs |             ::1 | OPTIONS  "/api/v1/test-runs?page=1&limit=5&project_id=ac94d829-44e6-418d-85a3-a439004f6f47"
-ListTestSuites called with project_id: ac94d829-44e6-418d-85a3-a439004f6f47
-ListTestRuns called: suite_id=, project_id=ac94d829-44e6-418d-85a3-a439004f6f47
-[GIN] 2026/03/19 - 09:51:30 | 200 |   91.243125ms |             ::1 | GET      "/api/v1/test-projects/ac94d829-44e6-418d-85a3-a439004f6f47"
-ListTestSuites returning 1 suites
-[GIN] 2026/03/19 - 09:51:30 | 200 |  317.460417ms |             ::1 | GET      "/api/v1/test-suites?project_id=ac94d829-44e6-418d-85a3-a439004f6f47"
+[GIN] 2026/03/19 - 17:13:39 | 204 |      63.708µs |             ::1 | OPTIONS  "/api/v1/test-suites?project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
+[GIN] 2026/03/19 - 17:13:39 | 204 |     127.667µs |             ::1 | OPTIONS  "/api/v1/test-projects/aad1858d-288b-4a72-a49a-af121d6e53a8"
+[GIN] 2026/03/19 - 17:13:39 | 204 |      43.125µs |             ::1 | OPTIONS  "/api/v1/test-runs?page=1&limit=5&project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
+ListTestRuns called: suite_id=, project_id=aad1858d-288b-4a72-a49a-af121d6e53a8
+ListTestSuites called with project_id: aad1858d-288b-4a72-a49a-af121d6e53a8
+ListTestSuites returning 3 suites
+[GIN] 2026/03/19 - 17:13:40 | 200 |  176.426583ms |             ::1 | GET      "/api/v1/test-suites?project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
+[GIN] 2026/03/19 - 17:13:40 | 200 |   189.92025ms |             ::1 | GET      "/api/v1/test-projects/aad1858d-288b-4a72-a49a-af121d6e53a8"
 ListTestRuns returning 5 runs
-[GIN] 2026/03/19 - 09:51:30 | 200 |   458.09575ms |             ::1 | GET      "/api/v1/test-runs?page=1&limit=5&project_id=ac94d829-44e6-418d-85a3-a439004f6f47"
-[GIN] 2026/03/19 - 09:51:35 | 204 |      19.666µs |             ::1 | OPTIONS  "/api/v1/test-cases?suite_id=eb72aeca-5f55-4f97-8e4e-0e270a9ce46f"
-ListTestCases called with suite_id: eb72aeca-5f55-4f97-8e4e-0e270a9ce46f
-ListTestCases returning 10 cases
-  Case 0: ID=1fdf196f-59cd-43b3-a22c-5b835344de1b, Name=Verify the user authentication flow, including registration, login, logout, a..., Steps=37
-  Case 1: ID=9b7dc1d7-39bf-4d98-9cce-0f7607ed6723, Name=Test the search functionality by entering various search queries (e.g., produ..., Steps=24
-  Case 2: ID=fcbb09bc-1386-4243-82f4-9373aeba1d45, Name=Verify the responsiveness of the website across different devices (desktops, ..., Steps=14
-  Case 3: ID=c8c9a007-bb5e-4bb8-89a2-15492f1de0fe, Name=Test the end-to-end order placement process, including adding products to car..., Steps=30
-  Case 4: ID=db813dcc-eb60-4241-b801-2fce2c30cfeb, Name=Verify that users can successfully add products to the shopping cart from var..., Steps=13
-  Case 5: ID=fc466369-d144-4658-9847-034db664915b, Name=Evaluate the performance of the website by measuring page load times, respons..., Steps=12
-  Case 6: ID=89abd872-c079-43f1-86bc-f38a3ca1d447, Name=Check the responsiveness of the website across different devices (desktops, t..., Steps=6
-  Case 7: ID=c057bf47-90c9-40d2-8170-a9e19ccb9352, Name=Validate the checkout process from adding items to the cart to placing the or..., Steps=26
-  Case 8: ID=8e2a1728-6ac8-4216-9629-548ee107890b, Name=Test the search functionality with various inputs including valid keywords, t..., Steps=8
-  Case 9: ID=0b898af2-603e-4cd0-8fbd-4675e587365b, Name=Verify that users can successfully add products to the cart from the product ..., Steps=6
-[GIN] 2026/03/19 - 09:51:35 | 200 |  118.426083ms |             ::1 | GET      "/api/v1/test-cases?suite_id=eb72aeca-5f55-4f97-8e4e-0e270a9ce46f"
-[GIN] 2026/03/19 - 09:51:37 | 204 |      11.417µs |             ::1 | OPTIONS  "/api/v1/test-suites/eb72aeca-5f55-4f97-8e4e-0e270a9ce46f/export?framework=playwright"
-[GIN] 2026/03/19 - 09:51:38 | 200 |  163.976333ms |             ::1 | GET      "/api/v1/test-suites/eb72aeca-5f55-4f97-8e4e-0e270a9ce46f/export?framework=playwright"
-[GIN] 2026/03/19 - 09:52:34 | 204 |      11.958µs |             ::1 | OPTIONS  "/api/v1/test-cases?suite_id=eb72aeca-5f55-4f97-8e4e-0e270a9ce46f"
-ListTestCases called with suite_id: eb72aeca-5f55-4f97-8e4e-0e270a9ce46f
-ListTestCases returning 10 cases
-  Case 0: ID=1fdf196f-59cd-43b3-a22c-5b835344de1b, Name=Verify the user authentication flow, including registration, login, logout, a..., Steps=37
-  Case 1: ID=9b7dc1d7-39bf-4d98-9cce-0f7607ed6723, Name=Test the search functionality by entering various search queries (e.g., produ..., Steps=24
-  Case 2: ID=fcbb09bc-1386-4243-82f4-9373aeba1d45, Name=Verify the responsiveness of the website across different devices (desktops, ..., Steps=14
-  Case 3: ID=c8c9a007-bb5e-4bb8-89a2-15492f1de0fe, Name=Test the end-to-end order placement process, including adding products to car..., Steps=30
-  Case 4: ID=db813dcc-eb60-4241-b801-2fce2c30cfeb, Name=Verify that users can successfully add products to the shopping cart from var..., Steps=13
-  Case 5: ID=fc466369-d144-4658-9847-034db664915b, Name=Evaluate the performance of the website by measuring page load times, respons..., Steps=12
-  Case 6: ID=89abd872-c079-43f1-86bc-f38a3ca1d447, Name=Check the responsiveness of the website across different devices (desktops, t..., Steps=6
-  Case 7: ID=c057bf47-90c9-40d2-8170-a9e19ccb9352, Name=Validate the checkout process from adding items to the cart to placing the or..., Steps=26
-  Case 8: ID=8e2a1728-6ac8-4216-9629-548ee107890b, Name=Test the search functionality with various inputs including valid keywords, t..., Steps=8
-  Case 9: ID=0b898af2-603e-4cd0-8fbd-4675e587365b, Name=Verify that users can successfully add products to the cart from the product ..., Steps=6
-[GIN] 2026/03/19 - 09:52:35 | 200 |  899.321833ms |             ::1 | GET      "/api/v1/test-cases?suite_id=eb72aeca-5f55-4f97-8e4e-0e270a9ce46f"
+[GIN] 2026/03/19 - 17:13:42 | 200 |  2.504210208s |             ::1 | GET      "/api/v1/test-runs?page=1&limit=5&project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
+[GIN] 2026/03/19 - 17:13:44 | 204 |       9.958µs |             ::1 | OPTIONS  "/api/v1/test-cases?suite_id=99fdda5b-c107-47ca-8fec-7af1812ff9c1"
+ListTestCases called with suite_id: 99fdda5b-c107-47ca-8fec-7af1812ff9c1
+ListTestCases returning 1 cases
+  Case 0: ID=82141eab-a7a2-406e-af10-e0602178aa05, Name=Find Flights ORD <-> YYZ, Steps=8
+[GIN] 2026/03/19 - 17:13:44 | 200 |  137.924667ms |             ::1 | GET      "/api/v1/test-cases?suite_id=99fdda5b-c107-47ca-8fec-7af1812ff9c1"
+[GIN] 2026/03/19 - 17:13:47 | 204 |       7.667µs |             ::1 | OPTIONS  "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
+ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=0, to=0
+Creating LOCAL browser session (visible Chrome window)
+🔄 User-Agent rotated: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 Edg/133.0.0.0
+✓ Anti-bot-detection measures applied (persistent across navigations)
+✓ Comet MutationObserver injected (persistent across navigations)
+Local browser session created: local-1773954827305887000
+Created new session for step-by-step replay: local-1773954827305887000
+ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
+[GIN] 2026/03/19 - 17:13:49 | 200 |  2.235841625s |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
+[GIN] 2026/03/19 - 17:13:58 | 204 |      13.625µs |             ::1 | OPTIONS  "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
+ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=1, to=1
+Reusing existing session for step-by-step replay: local-1773954827305887000
+📝 Step 1: Validating element is ready for input...
+  ✓ Element is ready
+📝 Step 2: Focusing element...
+  ✓ Element focused (focused:INPUT)
+📝 Step 3: Skipping external clear on first attempt (typeWithAutocompleteSupport handles it)
+📝 Step 4: Typing value 'ORD' (char by char for autocomplete)...
+  📦 Clicking container <DIV> at (403, 470) to open search overlay...
+  🎯 Typed into: <INPUT id="flightsOriginLocation" class="abc-form-element-input abc-form-element-main ac-paragraphs-l text-transform-none"> value="ORD"
+  ✓ Value typed successfully
+  ✓ Value verified in field
+✅ Successfully typed 'ORD' into element
+ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
+[GIN] 2026/03/19 - 17:14:00 | 200 |  2.581742167s |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
+ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=2, to=2
+Reusing existing session for step-by-step replay: local-1773954827305887000
+🔍 Element Debug Stats: Found=1, Visible=1, Interactable=1
+Attempting click with strategy: Sandwich Strategy for target: Chicago, Illinois, United States O'Hare International Airport
+✓ Sandwich JS success: Dispatched events for left click
+✓ Performing hardware click at (433.332031, 530.000000) type: left
+✓ Robust click succeeded with strategy: Sandwich Strategy
+ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
+[GIN] 2026/03/19 - 17:14:03 | 200 |  148.333208ms |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
+[GIN] 2026/03/19 - 17:14:04 | 204 |       4.625µs |             ::1 | OPTIONS  "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
+ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=3, to=3
+Reusing existing session for step-by-step replay: local-1773954827305887000
+  ⚠️ Primary selector [id*='flightsDestinationLocation'][id*='LocationContainer'] not found, trying fallbacks...
+  ✓ Fallback selector found: [aria-label*="Arriving"]
+📝 Step 1: Validating element is ready for input...
+  ✓ Element is ready
+📝 Step 2: Focusing element...
+  ✓ Element focused (focused:INPUT)
+📝 Step 3: Skipping external clear on first attempt (typeWithAutocompleteSupport handles it)
+📝 Step 4: Typing value 'Toronto' (char by char for autocomplete)...
+  📦 Clicking container <DIV> at (626, 294) to open search overlay...
+  🎯 Typed into: <INPUT id="flightsOriginDestination" class="abc-form-element-input abc-form-element-main ac-paragraphs-l text-transform-none"> value="Toronto"
+  ✓ Value typed successfully
+  ✓ Value verified in field
+✅ Successfully typed 'Toronto' into element
+ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
+[GIN] 2026/03/19 - 17:14:07 | 200 |     2.973626s |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
+[GIN] 2026/03/19 - 17:14:12 | 204 |      15.583µs |             ::1 | OPTIONS  "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
+ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=4, to=4
+Reusing existing session for step-by-step replay: local-1773954827305887000
+🔍 Element Debug Stats: Found=15, Visible=15, Interactable=13
+Attempting click with strategy: Sandwich Strategy for target: Toronto, Ontario, Canada
+✓ Sandwich JS success: Dispatched events for left click
+✓ Performing hardware click at (640.000000, 1441.500000) type: left
+✓ Robust click succeeded with strategy: Sandwich Strategy
+ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
+[GIN] 2026/03/19 - 17:14:12 | 200 |  136.169167ms |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
+[GIN] 2026/03/19 - 17:14:31 | 204 |      13.708µs |             ::1 | OPTIONS  "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
+ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=5, to=5
+Reusing existing session for step-by-step replay: local-1773954827305887000
+📅 Datepicker auto-detected: click action with value=2026-04-02 selector=#bkmgFlights-travelDates_1 → routing to SetDatepickerDate
+📅 SetDatepickerDate: field=#bkmgFlights-travelDates_1 target=2026-04-02
+📅 Calendar opened via JS: clicked-inner:BUTTON#bkmg-desktop_travelDates-showCalendar inside bkmg-desktop_travelDatesContainer
+📅 Calendar detected: grid (attempt 1)
+📅 Calendar grid detected
+📅 Early day selection SUCCESS: clicked '2 April 2, 2026.' via text-grid-4 (skipping month navigation)
+📅 Calendar dismiss: calendar-closed
+ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
+[GIN] 2026/03/19 - 17:14:33 | 200 |  1.766616875s |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
+ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=6, to=6
+Reusing existing session for step-by-step replay: local-1773954827305887000
+🔍 Element Debug Stats: Found=1, Visible=1, Interactable=1
+Attempting click with strategy: Sandwich Strategy for target: Search
+✓ Sandwich JS success: Dispatched events for left click
+✓ Performing hardware click at (1158.000000, 319.500000) type: left
+✓ Robust click succeeded with strategy: Sandwich Strategy
+ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
+[GIN] 2026/03/19 - 17:14:36 | 200 |  467.924416ms |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
+[GIN] 2026/03/19 - 17:15:29 | 204 |       15.25µs |             ::1 | OPTIONS  "/api/v1/test-runs/ec16b111-0f29-4ae2-912a-d2f9f17aa0a0"
+[GIN] 2026/03/19 - 17:15:30 | 200 |  1.043250459s |             ::1 | GET      "/api/v1/test-runs/ec16b111-0f29-4ae2-912a-d2f9f17aa0a0"
+[GIN] 2026/03/19 - 17:15:41 | 204 |       7.167µs |             ::1 | OPTIONS  "/api/v1/test-projects/aad1858d-288b-4a72-a49a-af121d6e53a8"
+[GIN] 2026/03/19 - 17:15:41 | 204 |      25.416µs |             ::1 | OPTIONS  "/api/v1/test-suites?project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
+[GIN] 2026/03/19 - 17:15:41 | 204 |          16µs |             ::1 | OPTIONS  "/api/v1/test-runs?page=1&limit=5&project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
+ListTestSuites called with project_id: aad1858d-288b-4a72-a49a-af121d6e53a8
+ListTestRuns called: suite_id=, project_id=aad1858d-288b-4a72-a49a-af121d6e53a8
+ListTestSuites returning 3 suites
+[GIN] 2026/03/19 - 17:15:41 | 200 |  276.593625ms |             ::1 | GET      "/api/v1/test-projects/aad1858d-288b-4a72-a49a-af121d6e53a8"
+[GIN] 2026/03/19 - 17:15:41 | 200 |  275.876791ms |             ::1 | GET      "/api/v1/test-suites?project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
+ListTestRuns returning 5 runs
+[GIN] 2026/03/19 - 17:15:43 | 200 |  2.182282083s |             ::1 | GET      "/api/v1/test-runs?page=1&limit=5&project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
