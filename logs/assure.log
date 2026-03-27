@@ -21,6 +21,7 @@
 [GIN-debug] PUT    /api/v1/test-projects/:id --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] DELETE /api/v1/test-projects/:id --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] DELETE /api/v1/test-projects/:id/runs --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
+[GIN-debug] POST   /api/v1/import/playwright --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] GET    /api/v1/test-suites       --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] POST   /api/v1/test-suites       --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] GET    /api/v1/test-suites/:id   --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
@@ -52,6 +53,8 @@
 [GIN-debug] POST   /api/v1/recording/start   --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] POST   /api/v1/recording/:sessionId/stop --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] GET    /api/v1/recording/:sessionId/actions --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
+[GIN-debug] POST   /api/v1/recording/:sessionId/start --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
+[GIN-debug] POST   /api/v1/recording/:sessionId/stop-only --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] POST   /api/v1/browser-session/start --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] POST   /api/v1/browser-session/stop --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 [GIN-debug] POST   /api/v1/browser-session/:id/stop --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
@@ -69,114 +72,78 @@
 [GIN-debug] PUT    /api/v1/click-strategies/:type --> github.com/danielgtaylor/huma/v2/adapters/humagin.(*ginAdapter).Handle.func1 (4 handlers)
 Assure Service started on port 8085
 API Documentation: http://localhost:8085/docs
-[GIN] 2026/03/19 - 17:13:39 | 204 |      63.708µs |             ::1 | OPTIONS  "/api/v1/test-suites?project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
-[GIN] 2026/03/19 - 17:13:39 | 204 |     127.667µs |             ::1 | OPTIONS  "/api/v1/test-projects/aad1858d-288b-4a72-a49a-af121d6e53a8"
-[GIN] 2026/03/19 - 17:13:39 | 204 |      43.125µs |             ::1 | OPTIONS  "/api/v1/test-runs?page=1&limit=5&project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
-ListTestRuns called: suite_id=, project_id=aad1858d-288b-4a72-a49a-af121d6e53a8
-ListTestSuites called with project_id: aad1858d-288b-4a72-a49a-af121d6e53a8
-ListTestSuites returning 3 suites
-[GIN] 2026/03/19 - 17:13:40 | 200 |  176.426583ms |             ::1 | GET      "/api/v1/test-suites?project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
-[GIN] 2026/03/19 - 17:13:40 | 200 |   189.92025ms |             ::1 | GET      "/api/v1/test-projects/aad1858d-288b-4a72-a49a-af121d6e53a8"
-ListTestRuns returning 5 runs
-[GIN] 2026/03/19 - 17:13:42 | 200 |  2.504210208s |             ::1 | GET      "/api/v1/test-runs?page=1&limit=5&project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
-[GIN] 2026/03/19 - 17:13:44 | 204 |       9.958µs |             ::1 | OPTIONS  "/api/v1/test-cases?suite_id=99fdda5b-c107-47ca-8fec-7af1812ff9c1"
-ListTestCases called with suite_id: 99fdda5b-c107-47ca-8fec-7af1812ff9c1
+[GIN] 2026/03/22 - 12:15:31 | 204 |         763µs |             ::1 | OPTIONS  "/api/v1/test-projects"
+ListTestProjects called
+ListTestProjects returning 4 projects
+[GIN] 2026/03/22 - 12:15:32 | 200 |  895.859667ms |             ::1 | GET      "/api/v1/test-projects"
+[GIN] 2026/03/22 - 12:16:29 | 204 |      46.334µs |             ::1 | OPTIONS  "/api/v1/test-projects"
+ListTestProjects called
+ListTestProjects returning 4 projects
+[GIN] 2026/03/22 - 12:16:29 | 200 |   470.14325ms |             ::1 | GET      "/api/v1/test-projects"
+[GIN] 2026/03/22 - 12:16:38 | 204 |          77µs |             ::1 | OPTIONS  "/api/v1/test-projects/ac94d829-44e6-418d-85a3-a439004f6f47"
+[GIN] 2026/03/22 - 12:16:38 | 204 |     304.375µs |             ::1 | OPTIONS  "/api/v1/test-suites?project_id=ac94d829-44e6-418d-85a3-a439004f6f47"
+[GIN] 2026/03/22 - 12:16:38 | 204 |      10.542µs |             ::1 | OPTIONS  "/api/v1/test-runs?page=1&limit=5&project_id=ac94d829-44e6-418d-85a3-a439004f6f47"
+ListTestSuites called with project_id: ac94d829-44e6-418d-85a3-a439004f6f47
+ListTestRuns called: suite_id=, project_id=ac94d829-44e6-418d-85a3-a439004f6f47
+[GIN] 2026/03/22 - 12:16:38 | 200 |   106.34625ms |             ::1 | GET      "/api/v1/test-projects/ac94d829-44e6-418d-85a3-a439004f6f47"
+ListTestRuns returning 0 runs
+[GIN] 2026/03/22 - 12:16:38 | 200 |  247.132709ms |             ::1 | GET      "/api/v1/test-runs?page=1&limit=5&project_id=ac94d829-44e6-418d-85a3-a439004f6f47"
+ListTestSuites returning 2 suites
+[GIN] 2026/03/22 - 12:16:38 | 200 |  348.326625ms |             ::1 | GET      "/api/v1/test-suites?project_id=ac94d829-44e6-418d-85a3-a439004f6f47"
+[GIN] 2026/03/22 - 12:16:41 | 204 |       3.375µs |             ::1 | OPTIONS  "/api/v1/test-cases?suite_id=31527297-fb6a-4128-ace0-5cc303d48b64"
+ListTestCases called with suite_id: 31527297-fb6a-4128-ace0-5cc303d48b64
 ListTestCases returning 1 cases
-  Case 0: ID=82141eab-a7a2-406e-af10-e0602178aa05, Name=Find Flights ORD <-> YYZ, Steps=8
-[GIN] 2026/03/19 - 17:13:44 | 200 |  137.924667ms |             ::1 | GET      "/api/v1/test-cases?suite_id=99fdda5b-c107-47ca-8fec-7af1812ff9c1"
-[GIN] 2026/03/19 - 17:13:47 | 204 |       7.667µs |             ::1 | OPTIONS  "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
-ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=0, to=0
+  Case 0: ID=ca850d1c-d889-4d46-8ea2-bee9b087abbd, Name=Launch Homepage and Search for product, Steps=6
+[GIN] 2026/03/22 - 12:16:41 | 200 |    88.34025ms |             ::1 | GET      "/api/v1/test-cases?suite_id=31527297-fb6a-4128-ace0-5cc303d48b64"
+[GIN] 2026/03/22 - 12:17:15 | 204 |       46.25µs |             ::1 | OPTIONS  "/api/v1/test-cases/ca850d1c-d889-4d46-8ea2-bee9b087abbd/replay-steps"
+ReplayTestSteps called: test_case_id=ca850d1c-d889-4d46-8ea2-bee9b087abbd, from=0, to=0
 Creating LOCAL browser session (visible Chrome window)
 🔄 User-Agent rotated: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36 Edg/133.0.0.0
 ✓ Anti-bot-detection measures applied (persistent across navigations)
 ✓ Comet MutationObserver injected (persistent across navigations)
-Local browser session created: local-1773954827305887000
-Created new session for step-by-step replay: local-1773954827305887000
-ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
-[GIN] 2026/03/19 - 17:13:49 | 200 |  2.235841625s |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
-[GIN] 2026/03/19 - 17:13:58 | 204 |      13.625µs |             ::1 | OPTIONS  "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
-ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=1, to=1
-Reusing existing session for step-by-step replay: local-1773954827305887000
+Local browser session created: local-1774196235108298000
+Created new session for step-by-step replay: local-1774196235108298000
+ReplayTestSteps completed: status=passed, steps=1, session_id=local-1774196235108298000
+[GIN] 2026/03/22 - 12:17:20 | 200 |  5.093890917s |             ::1 | POST     "/api/v1/test-cases/ca850d1c-d889-4d46-8ea2-bee9b087abbd/replay-steps"
+[GIN] 2026/03/22 - 12:17:22 | 204 |       7.584µs |             ::1 | OPTIONS  "/api/v1/test-cases/ca850d1c-d889-4d46-8ea2-bee9b087abbd/replay-steps"
+ReplayTestSteps called: test_case_id=ca850d1c-d889-4d46-8ea2-bee9b087abbd, from=1, to=1
+Reusing existing session for step-by-step replay: local-1774196235108298000
 📝 Step 1: Validating element is ready for input...
   ✓ Element is ready
 📝 Step 2: Focusing element...
   ✓ Element focused (focused:INPUT)
 📝 Step 3: Skipping external clear on first attempt (typeWithAutocompleteSupport handles it)
-📝 Step 4: Typing value 'ORD' (char by char for autocomplete)...
-  📦 Clicking container <DIV> at (403, 470) to open search overlay...
-  🎯 Typed into: <INPUT id="flightsOriginLocation" class="abc-form-element-input abc-form-element-main ac-paragraphs-l text-transform-none"> value="ORD"
+📝 Step 4: Typing value 'shirts' (char by char for autocomplete)...
+  🎯 Typed into: <INPUT id="" class="desktop-searchBar"> value="shirts"
   ✓ Value typed successfully
   ✓ Value verified in field
-✅ Successfully typed 'ORD' into element
-ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
-[GIN] 2026/03/19 - 17:14:00 | 200 |  2.581742167s |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
-ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=2, to=2
-Reusing existing session for step-by-step replay: local-1773954827305887000
-🔍 Element Debug Stats: Found=1, Visible=1, Interactable=1
-Attempting click with strategy: Sandwich Strategy for target: Chicago, Illinois, United States O'Hare International Airport
-✓ Sandwich JS success: Dispatched events for left click
-✓ Performing hardware click at (433.332031, 530.000000) type: left
-✓ Robust click succeeded with strategy: Sandwich Strategy
-ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
-[GIN] 2026/03/19 - 17:14:03 | 200 |  148.333208ms |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
-[GIN] 2026/03/19 - 17:14:04 | 204 |       4.625µs |             ::1 | OPTIONS  "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
-ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=3, to=3
-Reusing existing session for step-by-step replay: local-1773954827305887000
-  ⚠️ Primary selector [id*='flightsDestinationLocation'][id*='LocationContainer'] not found, trying fallbacks...
-  ✓ Fallback selector found: [aria-label*="Arriving"]
-📝 Step 1: Validating element is ready for input...
-  ✓ Element is ready
-📝 Step 2: Focusing element...
-  ✓ Element focused (focused:INPUT)
-📝 Step 3: Skipping external clear on first attempt (typeWithAutocompleteSupport handles it)
-📝 Step 4: Typing value 'Toronto' (char by char for autocomplete)...
-  📦 Clicking container <DIV> at (626, 294) to open search overlay...
-  🎯 Typed into: <INPUT id="flightsOriginDestination" class="abc-form-element-input abc-form-element-main ac-paragraphs-l text-transform-none"> value="Toronto"
-  ✓ Value typed successfully
-  ✓ Value verified in field
-✅ Successfully typed 'Toronto' into element
-ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
-[GIN] 2026/03/19 - 17:14:07 | 200 |     2.973626s |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
-[GIN] 2026/03/19 - 17:14:12 | 204 |      15.583µs |             ::1 | OPTIONS  "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
-ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=4, to=4
-Reusing existing session for step-by-step replay: local-1773954827305887000
-🔍 Element Debug Stats: Found=15, Visible=15, Interactable=13
-Attempting click with strategy: Sandwich Strategy for target: Toronto, Ontario, Canada
-✓ Sandwich JS success: Dispatched events for left click
-✓ Performing hardware click at (640.000000, 1441.500000) type: left
-✓ Robust click succeeded with strategy: Sandwich Strategy
-ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
-[GIN] 2026/03/19 - 17:14:12 | 200 |  136.169167ms |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
-[GIN] 2026/03/19 - 17:14:31 | 204 |      13.708µs |             ::1 | OPTIONS  "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
-ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=5, to=5
-Reusing existing session for step-by-step replay: local-1773954827305887000
-📅 Datepicker auto-detected: click action with value=2026-04-02 selector=#bkmgFlights-travelDates_1 → routing to SetDatepickerDate
-📅 SetDatepickerDate: field=#bkmgFlights-travelDates_1 target=2026-04-02
-📅 Calendar opened via JS: clicked-inner:BUTTON#bkmg-desktop_travelDates-showCalendar inside bkmg-desktop_travelDatesContainer
-📅 Calendar detected: grid (attempt 1)
-📅 Calendar grid detected
-📅 Early day selection SUCCESS: clicked '2 April 2, 2026.' via text-grid-4 (skipping month navigation)
-📅 Calendar dismiss: calendar-closed
-ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
-[GIN] 2026/03/19 - 17:14:33 | 200 |  1.766616875s |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
-ReplayTestSteps called: test_case_id=82141eab-a7a2-406e-af10-e0602178aa05, from=6, to=6
-Reusing existing session for step-by-step replay: local-1773954827305887000
-🔍 Element Debug Stats: Found=1, Visible=1, Interactable=1
-Attempting click with strategy: Sandwich Strategy for target: Search
-✓ Sandwich JS success: Dispatched events for left click
-✓ Performing hardware click at (1158.000000, 319.500000) type: left
-✓ Robust click succeeded with strategy: Sandwich Strategy
-ReplayTestSteps completed: status=passed, steps=1, session_id=local-1773954827305887000
-[GIN] 2026/03/19 - 17:14:36 | 200 |  467.924416ms |             ::1 | POST     "/api/v1/test-cases/82141eab-a7a2-406e-af10-e0602178aa05/replay-steps"
-[GIN] 2026/03/19 - 17:15:29 | 204 |       15.25µs |             ::1 | OPTIONS  "/api/v1/test-runs/ec16b111-0f29-4ae2-912a-d2f9f17aa0a0"
-[GIN] 2026/03/19 - 17:15:30 | 200 |  1.043250459s |             ::1 | GET      "/api/v1/test-runs/ec16b111-0f29-4ae2-912a-d2f9f17aa0a0"
-[GIN] 2026/03/19 - 17:15:41 | 204 |       7.167µs |             ::1 | OPTIONS  "/api/v1/test-projects/aad1858d-288b-4a72-a49a-af121d6e53a8"
-[GIN] 2026/03/19 - 17:15:41 | 204 |      25.416µs |             ::1 | OPTIONS  "/api/v1/test-suites?project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
-[GIN] 2026/03/19 - 17:15:41 | 204 |          16µs |             ::1 | OPTIONS  "/api/v1/test-runs?page=1&limit=5&project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
-ListTestSuites called with project_id: aad1858d-288b-4a72-a49a-af121d6e53a8
-ListTestRuns called: suite_id=, project_id=aad1858d-288b-4a72-a49a-af121d6e53a8
+✅ Successfully typed 'shirts' into element
+ReplayTestSteps completed: status=passed, steps=1, session_id=local-1774196235108298000
+[GIN] 2026/03/22 - 12:17:24 | 200 |  1.449950792s |             ::1 | POST     "/api/v1/test-cases/ca850d1c-d889-4d46-8ea2-bee9b087abbd/replay-steps"
+[GIN] 2026/03/22 - 12:17:28 | 204 |      11.375µs |             ::1 | OPTIONS  "/api/v1/test-cases/ca850d1c-d889-4d46-8ea2-bee9b087abbd/replay-steps"
+ReplayTestSteps called: test_case_id=ca850d1c-d889-4d46-8ea2-bee9b087abbd, from=2, to=2
+Reusing existing session for step-by-step replay: local-1774196235108298000
+ReplayTestSteps completed: status=passed, steps=1, session_id=local-1774196235108298000
+[GIN] 2026/03/22 - 12:17:30 | 200 |  2.274217083s |             ::1 | POST     "/api/v1/test-cases/ca850d1c-d889-4d46-8ea2-bee9b087abbd/replay-steps"
+[GIN] 2026/03/22 - 12:18:20 | 204 |    2.198958ms |             ::1 | OPTIONS  "/api/v1/test-cases/ca850d1c-d889-4d46-8ea2-bee9b087abbd/replay-steps"
+ReplayTestSteps called: test_case_id=ca850d1c-d889-4d46-8ea2-bee9b087abbd, from=3, to=3
+Reusing existing session for step-by-step replay: local-1774196235108298000
+Executing Fixed Wait: 2000ms
+ReplayTestSteps completed: status=passed, steps=1, session_id=local-1774196235108298000
+[GIN] 2026/03/22 - 12:18:22 | 200 |   2.10883375s |             ::1 | POST     "/api/v1/test-cases/ca850d1c-d889-4d46-8ea2-bee9b087abbd/replay-steps"
+[GIN] 2026/03/22 - 12:20:03 | 204 |      19.875µs |             ::1 | OPTIONS  "/api/v1/test-suites/31527297-fb6a-4128-ace0-5cc303d48b64/export?framework=playwright"
+[GIN] 2026/03/22 - 12:20:04 | 200 |     527.617ms |             ::1 | GET      "/api/v1/test-suites/31527297-fb6a-4128-ace0-5cc303d48b64/export?framework=playwright"
+[GIN] 2026/03/22 - 12:22:37 | 204 |     270.084µs |             ::1 | OPTIONS  "/api/v1/import/playwright"
+ImportPlaywrightScript called: project_id=ac94d829-44e6-418d-85a3-a439004f6f47, filename=test-suite-export.spec (4).ts, content_len=508
+Import complete: 1 suites, 1 cases, 0 steps
+[GIN] 2026/03/22 - 12:22:37 | 200 |  489.276917ms |             ::1 | POST     "/api/v1/import/playwright"
+[GIN] 2026/03/22 - 12:22:37 | 204 |         6.5µs |             ::1 | OPTIONS  "/api/v1/test-suites?project_id=ac94d829-44e6-418d-85a3-a439004f6f47"
+ListTestSuites called with project_id: ac94d829-44e6-418d-85a3-a439004f6f47
 ListTestSuites returning 3 suites
-[GIN] 2026/03/19 - 17:15:41 | 200 |  276.593625ms |             ::1 | GET      "/api/v1/test-projects/aad1858d-288b-4a72-a49a-af121d6e53a8"
-[GIN] 2026/03/19 - 17:15:41 | 200 |  275.876791ms |             ::1 | GET      "/api/v1/test-suites?project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
-ListTestRuns returning 5 runs
-[GIN] 2026/03/19 - 17:15:43 | 200 |  2.182282083s |             ::1 | GET      "/api/v1/test-runs?page=1&limit=5&project_id=aad1858d-288b-4a72-a49a-af121d6e53a8"
+[GIN] 2026/03/22 - 12:22:38 | 200 |  337.387417ms |             ::1 | GET      "/api/v1/test-suites?project_id=ac94d829-44e6-418d-85a3-a439004f6f47"
+[GIN] 2026/03/22 - 12:22:46 | 204 |       7.417µs |             ::1 | OPTIONS  "/api/v1/test-cases?suite_id=23d23c7e-034b-4658-a47f-80242fcb51a6"
+ListTestCases called with suite_id: 23d23c7e-034b-4658-a47f-80242fcb51a6
+ListTestCases returning 1 cases
+  Case 0: ID=0082d7c0-2840-4f6a-b4c0-210d518fe863, Name=Launch Homepage and Search for product, Steps=0
+[GIN] 2026/03/22 - 12:22:46 | 200 |   83.641583ms |             ::1 | GET      "/api/v1/test-cases?suite_id=23d23c7e-034b-4658-a47f-80242fcb51a6"
+signal: killed
