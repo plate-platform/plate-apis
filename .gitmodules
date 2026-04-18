@@ -13,3 +13,6 @@
 [submodule "workloads"]
 	path = workloads
 	url = git@github.com:plate-platform/workloads-api.git
+[submodule "ai-chat-api"]
+	path = ai-chat-api
+	url = git@github.com:plate-platform/ai-chat-api.git
