@@ -16,3 +16,6 @@
 [submodule "ai-chat-api"]
 	path = ai-chat-api
 	url = git@github.com:plate-platform/ai-chat-api.git
+[submodule "agents-factory"]
+	path = agents-factory
+	url = git@github.com:plate-platform/agents-factory-api.git
