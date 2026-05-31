@@ -19,3 +19,6 @@
 [submodule "agents-factory"]
 	path = agents-factory
 	url = git@github.com:plate-platform/agents-factory-api.git
+[submodule "cost-api"]
+	path = cost-api
+	url = git@github.com:plate-platform/cost-api.git
